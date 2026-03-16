@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -e
+
+echo "=== EviVault Assistant — Local Dev Setup ==="
+echo ""
+echo "1. Backend (Terminal 1):"
+echo "   cd backend"
+echo "   python -m venv .venv"
+echo "   source .venv/bin/activate   # Windows: .venv\\Scripts\\activate"
+echo "   pip install -r requirements.txt"
+echo "   cp ../.env.example .env"
+echo "   uvicorn app.main:app --reload"
+echo ""
+echo "2. Seed data (once, in backend venv):"
+echo "   python seed.py"
+echo ""
+echo "3. Frontend (Terminal 2):"
+echo "   cd frontend"
+echo "   npm install"
+echo "   npm run dev"
+echo ""
+echo "Demo login: researcher@ola.ai / admin123"

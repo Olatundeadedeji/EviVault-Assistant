@@ -1,0 +1,141 @@
+NEXUS AI RESEARCH LAB — EMPLOYEE HANDBOOK
+Version 3.1 | Effective Date: January 2026
+
+==========================================================
+SECTION 1: ABOUT NEXUS AI RESEARCH LAB
+==========================================================
+
+Nexus AI Research Lab is a premier artificial intelligence research organization founded in 2021, headquartered in San Francisco, California. Our mission is to advance the science of machine intelligence through rigorous, reproducible, and responsible research.
+
+We specialize in three core research areas:
+1. Large Language Models (LLMs) and Natural Language Processing
+2. Computer Vision and Multimodal Learning
+3. Reinforcement Learning and AI Safety
+
+As of January 2026, the lab employs 187 full-time researchers, 42 research engineers, 15 operations staff, and 8 administrative personnel.
+
+==========================================================
+SECTION 2: ORGANIZATIONAL STRUCTURE
+==========================================================
+
+The lab is organized into the following teams:
+
+- Foundation Models Team: Led by Dr. Sarah Chen, focuses on pre-training and fine-tuning large-scale language and multimodal models.
+- AI Safety & Alignment Team: Led by Dr. Marcus Rivera, develops techniques for ensuring AI systems behave safely and in accordance with human values.
+- Applied Research Team: Led by Dr. Priya Sharma, translates fundamental research into practical applications for industry partners.
+- Research Engineering Team: Led by James Okonkwo, builds and maintains the infrastructure needed for large-scale experiments.
+- Operations Team: Led by Lisa Tanaka, manages lab resources, procurement, HR, and administrative functions.
+
+Each team lead reports to the Lab Director, Dr. Elena Vasquez.
+
+==========================================================
+SECTION 3: COMPUTE RESOURCE POLICY
+==========================================================
+
+3.1 GPU Cluster Access
+All researchers have access to our shared GPU cluster consisting of 512 NVIDIA H100 GPUs. Access is managed through a fair-share scheduling system using SLURM.
+
+3.2 Resource Allocation Tiers
+- Tier 1 (Exploration): Up to 8 GPUs for 24 hours. No approval needed.
+- Tier 2 (Standard Experiment): 8-64 GPUs for up to 7 days. Requires team lead approval.
+- Tier 3 (Large-Scale Training): 64-256 GPUs for up to 30 days. Requires Lab Director approval and a written resource justification document.
+- Tier 4 (Full-Cluster): More than 256 GPUs. Requires Lab Director approval, a resource justification document, and a review by the Resource Allocation Committee (RAC).
+
+3.3 Cloud Compute
+For workloads exceeding on-premise capacity, researchers may request cloud compute through the Operations team. Cloud compute requests above $10,000 must be approved by the Lab Director. Requests above $50,000 require approval from the Board of Advisors.
+
+3.4 Priority Queue
+Time-sensitive experiments (e.g., conference deadlines) may request priority queue access. Priority requests must be submitted at least 5 business days in advance and are approved by the Resource Allocation Committee on a case-by-case basis.
+
+==========================================================
+SECTION 4: DATA GOVERNANCE & ETHICS
+==========================================================
+
+4.1 Data Collection
+All training data must be documented in a Data Card before use. The Data Card must include:
+- Data source and provenance
+- License and usage rights
+- Known biases and limitations
+- Personally identifiable information (PII) assessment
+- Intended use case
+
+4.2 Data Retention
+Training datasets are retained for a minimum of 3 years after the last experiment using that data. After the retention period, datasets must be reviewed for continued relevance or securely deleted.
+
+4.3 Ethics Review
+Any research involving human subjects, sensitive data, or potential dual-use applications must be submitted to the Internal Ethics Review Board (IERB) for approval before commencement. The IERB meets bi-weekly and requires submissions at least 10 business days before the desired start date.
+
+4.4 Responsible AI Principles
+All published research must include a "Broader Impact" section discussing potential societal implications. Researchers are encouraged to use our Responsible AI Checklist (available on the internal wiki) before submitting papers.
+
+==========================================================
+SECTION 5: PUBLICATION & INTELLECTUAL PROPERTY
+==========================================================
+
+5.1 Publication Policy
+Researchers are encouraged to publish their work in top-tier venues. All papers must undergo internal review before submission:
+- At least two internal reviewers must approve the paper.
+- The review period is 10 business days for conference papers and 15 business days for journal submissions.
+- Papers involving sensitive techniques (e.g., adversarial attacks, model extraction) require additional review by the AI Safety team.
+
+5.2 Open Source
+The lab supports open-source contributions. Code and model releases must be approved by the team lead and the IP Committee. Models with more than 10 billion parameters require Lab Director approval before release.
+
+5.3 Patent Policy
+Inventions arising from lab research should be disclosed to the IP Committee within 30 days of conception. The lab covers all patent filing costs. Inventors receive a 15% royalty share on any licensing revenue.
+
+==========================================================
+SECTION 6: EXPERIMENT TRACKING & REPRODUCIBILITY
+==========================================================
+
+6.1 Experiment Logging
+All experiments must be logged in the lab's experiment tracking system (currently Weights & Biases). Each experiment entry must include:
+- Hypothesis and objective
+- Model architecture and hyperparameters
+- Training data reference (Data Card ID)
+- Compute resources used
+- Results and evaluation metrics
+- Random seeds used
+
+6.2 Code Versioning
+All experiment code must be committed to the lab's GitLab instance before results are reported. Each experiment must reference a specific commit hash.
+
+6.3 Model Checkpoints
+Significant model checkpoints should be stored in the lab's model registry with appropriate metadata. Checkpoints for published work must be retained for at least 5 years.
+
+==========================================================
+SECTION 7: WORK ENVIRONMENT & BENEFITS
+==========================================================
+
+7.1 Work Schedule
+Core hours are 10:00 AM to 4:00 PM Pacific Time, Monday through Friday. Researchers have flexibility outside core hours.
+
+7.2 Remote Work
+Researchers may work remotely up to 3 days per week. At least 2 days per week must be spent on-site for collaboration. Full remote arrangements require Lab Director approval.
+
+7.3 Conference Travel
+Each researcher is allocated a $5,000 annual travel budget for conferences. Additional funding may be requested for paper presentations. All travel must be approved by the team lead at least 3 weeks in advance.
+
+7.4 Professional Development
+The lab provides a $2,500 annual stipend for professional development, including courses, books, and certifications. Researchers may also attend up to 2 paid workshops per year.
+
+7.5 Equipment
+Each researcher receives a workstation with at least 64GB RAM, an NVIDIA RTX 4090 GPU, and dual monitors. Laptop upgrades are available every 3 years.
+
+==========================================================
+SECTION 8: SECURITY & ACCESS CONTROL
+==========================================================
+
+8.1 Physical Security
+The lab operates a badge-access system. All visitors must be escorted by a full-time employee. Server rooms are restricted to authorized personnel only.
+
+8.2 Data Security
+- All research data must be stored on lab-managed infrastructure.
+- External storage devices (USB drives, external hard drives) are prohibited in server areas.
+- Data transfers to external parties require written approval from the Operations team and a signed data sharing agreement.
+
+8.3 Model Security
+Models trained on proprietary or sensitive data must not be shared externally without IP Committee approval. All model endpoints must use authentication and rate limiting.
+
+8.4 Incident Response
+Security incidents must be reported to the Operations team within 4 hours of discovery. The incident response team will investigate and remediate within 24 hours for critical issues.

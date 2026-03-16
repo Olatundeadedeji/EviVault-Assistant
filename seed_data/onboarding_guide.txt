@@ -1,0 +1,117 @@
+NEXUS AI RESEARCH LAB — NEW RESEARCHER ONBOARDING GUIDE
+Document ID: HR-DOC-012 | Version 2.1 | Last Updated: January 2026
+
+==========================================================
+WELCOME TO NEXUS AI RESEARCH LAB
+==========================================================
+
+Welcome! This guide will help you get set up and productive in your first two weeks at Nexus AI Research Lab.
+
+==========================================================
+WEEK 1: GETTING STARTED
+==========================================================
+
+Day 1: Orientation
+- Report to the front desk at 9:00 AM. Lisa Tanaka (Operations Lead) or a delegate will greet you.
+- Collect your badge, laptop, and equipment.
+- Complete HR paperwork (tax forms, emergency contacts, NDA, IP agreement).
+- Office tour: labs, meeting rooms, kitchen, gym, quiet rooms.
+- IT setup: email, Slack, GitLab, VPN, Wi-Fi.
+
+Day 2: Systems Access
+- Request cluster account from Research Engineering (James Okonkwo's team).
+- Set up SSH keys for cluster access.
+- Install development environment (see "Recommended Dev Setup" on the wiki).
+- Join relevant Slack channels:
+  * #general, #random, #papers, #cluster-announcements
+  * Your team channel (e.g., #team-safety, #team-foundation)
+  * #new-hires (for questions during your first month)
+
+Day 3: Research Orientation
+- Meet with your team lead to discuss current projects and expectations.
+- Review your team's active research projects on the internal wiki.
+- Read the lab's top 5 most recent publications.
+- Set up Weights & Biases account (use your @ola.ai email).
+
+Day 4-5: Deep Dive
+- Attend the weekly lab-wide research seminar (Thursdays, 2:00 PM).
+- Shadow a senior researcher on your team.
+- Run your first experiment on the cluster (start with a Tier 1 exploration job).
+- Review the GPU Cluster Usage Policy (INFRA-POL-003).
+- Review the Model Release Checklist (IP-PROC-007) if relevant to your role.
+
+==========================================================
+WEEK 2: INTEGRATION
+==========================================================
+
+Day 6-7: Project Assignment
+- Receive your initial project assignment from your team lead.
+- Create a project directory on the cluster: /projects/{team}/{project_name}
+- Set up experiment tracking in Weights & Biases.
+- Draft a 90-day research plan with your team lead.
+
+Day 8-10: First Contribution
+- Attend your first team standup (daily at 10:30 AM).
+- Submit your first code review on GitLab.
+- Complete mandatory training:
+  * Responsible AI Principles (online, 2 hours)
+  * Data Governance Overview (online, 1 hour)
+  * Security Awareness (online, 30 minutes)
+- Schedule 1:1 meetings with at least 3 colleagues outside your team.
+
+==========================================================
+KEY CONTACTS
+==========================================================
+
+- Lab Director: Dr. Elena Vasquez (elena@ola.ai)
+- Foundation Models Lead: Dr. Sarah Chen (sarah.chen@ola.ai)
+- AI Safety Lead: Dr. Marcus Rivera (marcus.rivera@ola.ai)
+- Applied Research Lead: Dr. Priya Sharma (priya.sharma@ola.ai)
+- Research Engineering Lead: James Okonkwo (james.okonkwo@ola.ai)
+- Operations Lead: Lisa Tanaka (lisa.tanaka@ola.ai)
+- IT Support: support@ola.ai or Slack #it-help
+- HR: hr@ola.ai
+
+==========================================================
+MENTORSHIP PROGRAM
+==========================================================
+
+Every new researcher is assigned a mentor from outside their immediate team. Your mentor will:
+- Meet with you weekly for the first 3 months.
+- Help you navigate lab culture and processes.
+- Provide feedback on your research direction.
+- Introduce you to relevant collaborators.
+
+Your mentor assignment will be communicated by your team lead within your first week.
+
+==========================================================
+IMPORTANT POLICIES TO REVIEW
+==========================================================
+
+During your first month, please review these documents (available on the internal wiki):
+1. Employee Handbook (HR-DOC-001)
+2. GPU Cluster Usage Policy (INFRA-POL-003)
+3. Data Governance Policy (DATA-POL-001)
+4. Publication & IP Policy (IP-POL-002)
+5. Model Release Checklist (IP-PROC-007)
+6. Code of Conduct (HR-DOC-005)
+7. Responsible AI Guidelines (ETHICS-DOC-001)
+
+==========================================================
+FREQUENTLY ASKED QUESTIONS
+==========================================================
+
+Q: How do I get more GPU allocation?
+A: Follow the tier system in the GPU Cluster Usage Policy. Tier 1 (up to 8 GPUs, 24h) needs no approval. Higher tiers need team lead or Lab Director approval.
+
+Q: Can I use my personal laptop for work?
+A: You may use personal devices for reading papers and communication, but all code and data must remain on lab-managed infrastructure. Do not clone repos or download data to personal devices.
+
+Q: How do I submit a paper?
+A: All papers need internal review (minimum 2 reviewers, 10 business days for conferences). Submit your draft to your team lead, who will assign reviewers.
+
+Q: What if I need a specific software package installed on the cluster?
+A: Use conda/virtualenv for Python packages in your own environment. For system-level packages or CUDA libraries, submit a request to Research Engineering via the #cluster-support Slack channel.
+
+Q: How do I report a security concern?
+A: Contact the Operations team immediately (lisa.tanaka@ola.ai or Slack #security). For urgent issues, call the security hotline at ext. 911.

@@ -1,0 +1,163 @@
+NEXUS AI RESEARCH LAB — AI SAFETY & RESPONSIBLE RESEARCH GUIDELINES
+Document ID: ETHICS-DOC-001 | Version 2.3 | Last Updated: November 2025
+
+==========================================================
+1. INTRODUCTION
+==========================================================
+
+Nexus AI Research Lab is committed to developing artificial intelligence that is safe, beneficial, and aligned with human values. These guidelines establish the principles and practices that all researchers must follow to ensure our work contributes positively to society.
+
+==========================================================
+2. CORE SAFETY PRINCIPLES
+==========================================================
+
+2.1 Do No Harm
+Research outputs should not cause foreseeable harm. Before releasing a model or publishing a technique, consider how it could be misused and implement appropriate safeguards.
+
+2.2 Transparency
+Be transparent about model capabilities, limitations, and risks. Model cards and data cards are mandatory, not optional.
+
+2.3 Fairness
+Actively evaluate models for bias across demographic groups. Use the lab's standard fairness benchmark suite and report results in all publications.
+
+2.4 Privacy
+Respect data subjects' privacy. Never train on data containing PII without explicit consent and IERB approval. Implement data minimization practices.
+
+2.5 Accountability
+Every model release has a named responsible researcher. This person is accountable for monitoring the model's impact and addressing issues that arise.
+
+==========================================================
+3. SAFETY EVALUATION REQUIREMENTS
+==========================================================
+
+3.1 Standard Safety Benchmark Suite
+All models intended for release must be evaluated on:
+- ToxiGen: Toxicity generation assessment
+- BBQ: Bias benchmark for question answering
+- WinoBias: Gender bias in coreference resolution
+- AdvGLUE: Adversarial robustness benchmark
+- TruthfulQA: Truthfulness evaluation
+- Custom red-teaming scenarios (maintained by the AI Safety team)
+
+3.2 Red-Teaming
+Models over 1 billion parameters must undergo a formal red-teaming exercise before release. The red team should include at least one member from outside the model's development team.
+
+Red-teaming should cover:
+- Harmful content generation (violence, hate speech, illegal activities)
+- PII extraction attempts
+- Jailbreak resistance
+- Factual accuracy under adversarial questioning
+- Bias amplification scenarios
+
+3.3 Safety Thresholds
+The AI Safety team maintains threshold scores for each benchmark. Models that fail to meet thresholds must be remediated before release. Current thresholds are published on the internal wiki and updated quarterly.
+
+==========================================================
+4. DUAL-USE RESEARCH POLICY
+==========================================================
+
+4.1 Definition
+Dual-use research is research that could be directly misused to cause significant harm, even though it also has legitimate beneficial applications.
+
+4.2 Examples of Dual-Use Concerns
+- Techniques that significantly improve the generation of misleading content
+- Methods that enable automated vulnerability discovery in production systems
+- Capabilities that could facilitate mass surveillance
+- Advances in autonomous weapons-related technology
+
+4.3 Review Process
+Research with potential dual-use implications must be reviewed by the IERB before commencement. The review considers:
+- Potential for misuse vs. scientific value
+- Availability of similar techniques in the public domain
+- Effectiveness of possible safeguards
+- Responsible disclosure alternatives
+
+4.4 Publication Restrictions
+In rare cases, the IERB may recommend:
+- Partial disclosure (withholding specific implementation details)
+- Delayed publication (to allow time for defensive measures)
+- Restricted access (sharing only with vetted researchers)
+- Non-publication (in extreme cases)
+
+==========================================================
+5. INCIDENT RESPONSE FOR SAFETY ISSUES
+==========================================================
+
+5.1 Reporting
+Any researcher who discovers a safety issue with a lab model (released or in development) must report it immediately to the AI Safety team via Slack (#ai-safety-incidents) or email (safety@ola.ai).
+
+5.2 Severity Classification
+- Critical: Immediate risk of harm. Model access suspended within 2 hours.
+- High: Significant risk of harm. Remediation plan within 24 hours.
+- Medium: Moderate risk. Remediation within 1 week.
+- Low: Minor concern. Tracked for next update cycle.
+
+5.3 Response Timeline
+- Critical: Immediate response, resolution within 24 hours, post-mortem within 3 days.
+- High: Response within 4 hours, resolution within 72 hours, post-mortem within 1 week.
+- Medium: Response within 1 business day, resolution within 2 weeks.
+- Low: Response within 3 business days, resolution at next scheduled update.
+
+==========================================================
+6. RESPONSIBLE DEPLOYMENT
+==========================================================
+
+6.1 Staged Rollout
+Large models should be deployed in stages:
+1. Internal testing (all researchers)
+2. Limited external beta (selected partners under NDA)
+3. Controlled public release (with usage monitoring)
+4. General availability (after 30-day monitoring period)
+
+6.2 Usage Monitoring
+All deployed models must have:
+- Automated toxicity detection on outputs
+- Anomaly detection for unusual usage patterns
+- Rate limiting to prevent abuse
+- Logging for audit purposes (retained for 90 days)
+
+6.3 User Agreement
+External users of lab models must agree to an Acceptable Use Policy that prohibits:
+- Generating illegal content
+- Impersonating individuals
+- Mass-producing disinformation
+- Circumventing safety filters
+- Using outputs to train competing models (for restricted-license releases)
+
+==========================================================
+7. TRAINING & EDUCATION
+==========================================================
+
+7.1 Mandatory Training
+All researchers must complete:
+- "AI Safety Fundamentals" course within 30 days of joining (4 hours)
+- Annual refresher on responsible AI practices (2 hours)
+- Team-specific safety briefings (quarterly)
+
+7.2 Reading Group
+The AI Safety team hosts a bi-weekly reading group on alignment and safety research. All researchers are encouraged to attend.
+
+7.3 Office Hours
+The AI Safety team holds weekly office hours (Wednesdays, 3:00-4:00 PM) for consultations on safety-related questions.
+
+==========================================================
+8. GOVERNANCE
+==========================================================
+
+8.1 Internal Ethics Review Board (IERB)
+The IERB consists of 5 members:
+- AI Safety team lead (chair)
+- One representative from each research team
+- One external advisor
+
+The IERB meets bi-weekly and reviews:
+- Research proposals with ethical implications
+- Model release requests for sensitive applications
+- Incident reports and remediation plans
+- Updates to safety guidelines and thresholds
+
+8.2 Annual Safety Audit
+An independent external auditor reviews the lab's safety practices annually. The audit report is shared with all staff and the Board of Advisors.
+
+8.3 Whistleblower Protection
+Researchers who report safety concerns in good faith are protected from retaliation. Reports can be made anonymously through the lab's ethics hotline.

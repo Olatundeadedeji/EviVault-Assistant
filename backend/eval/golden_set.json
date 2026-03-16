@@ -1,0 +1,502 @@
+[
+  {
+    "id": "GS-001",
+    "category": "compute_policy",
+    "question": "How many GPUs can I use without any approval?",
+    "expected_answer": "You can use up to 8 GPUs for 24 hours under Tier 1 (Exploration) without any approval.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 3: Compute Resource Policy"]
+  },
+  {
+    "id": "GS-002",
+    "category": "compute_policy",
+    "question": "What approvals do I need for a 128-GPU training run lasting 2 weeks?",
+    "expected_answer": "A 128-GPU run falls under Tier 3 (Large-Scale Training: 64-256 GPUs for up to 30 days). You need Lab Director approval and a written resource justification document.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 3: Compute Resource Policy"]
+  },
+  {
+    "id": "GS-003",
+    "category": "compute_policy",
+    "question": "Who approves cloud compute requests over $50,000?",
+    "expected_answer": "Cloud compute requests above $50,000 require approval from the Board of Advisors.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 3: Compute Resource Policy"]
+  },
+  {
+    "id": "GS-004",
+    "category": "cluster_operations",
+    "question": "What is the maximum wall time for a batch job on the cluster?",
+    "expected_answer": "The maximum wall time per job is 168 hours (7 days). Longer runs must use checkpointing.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["4. Job Submission Guidelines"]
+  },
+  {
+    "id": "GS-005",
+    "category": "cluster_operations",
+    "question": "What naming convention should I use for cluster jobs?",
+    "expected_answer": "Jobs must follow the naming convention: {team}_{project}_{experiment_id}. For example: safety_alignment_exp042.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["4. Job Submission Guidelines"]
+  },
+  {
+    "id": "GS-006",
+    "category": "cluster_operations",
+    "question": "What happens to files in my scratch directory after 30 days?",
+    "expected_answer": "Files older than 30 days in the scratch directory (/scratch/{username}) are automatically purged. The scratch directory is not backed up.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["6. Data Management on Cluster"]
+  },
+  {
+    "id": "GS-007",
+    "category": "cluster_operations",
+    "question": "What is the fair-share GPU allocation percentage for the AI Safety team?",
+    "expected_answer": "The AI Safety & Alignment team has a base allocation of 25% of cluster resources under the fair-share scheduling system.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["5. Fair-Share Scheduling"]
+  },
+  {
+    "id": "GS-008",
+    "category": "cluster_operations",
+    "question": "How many GPUs does the cluster have in total and what model are they?",
+    "expected_answer": "The cluster has 512 NVIDIA H100 80GB GPUs, distributed across 64 compute nodes with 8 GPUs each.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["2. Cluster Specifications"]
+  },
+  {
+    "id": "GS-009",
+    "category": "cluster_operations",
+    "question": "When is scheduled cluster maintenance performed?",
+    "expected_answer": "Scheduled maintenance occurs on the first Sunday of each month from 6:00 AM to 12:00 PM Pacific. Emergency maintenance is announced via Slack (#cluster-announcements).",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["9. Maintenance & Downtime"]
+  },
+  {
+    "id": "GS-010",
+    "category": "cluster_operations",
+    "question": "What are the consequences of cryptocurrency mining on the cluster?",
+    "expected_answer": "Cryptocurrency mining is grounds for immediate termination, along with unauthorized external access sharing and intentional resource waste.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["10. Violations & Consequences"]
+  },
+  {
+    "id": "GS-011",
+    "category": "organization",
+    "question": "Who leads the AI Safety and Alignment team?",
+    "expected_answer": "Dr. Marcus Rivera leads the AI Safety & Alignment team.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 2: Organizational Structure"]
+  },
+  {
+    "id": "GS-012",
+    "category": "organization",
+    "question": "How many employees does Nexus AI Research Lab have?",
+    "expected_answer": "As of January 2026, the lab employs 187 full-time researchers, 42 research engineers, 15 operations staff, and 8 administrative personnel (252 total).",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 1: About Nexus AI Research Lab"]
+  },
+  {
+    "id": "GS-013",
+    "category": "organization",
+    "question": "Who is the Lab Director and who reports to them?",
+    "expected_answer": "The Lab Director is Dr. Elena Vasquez. Each team lead reports directly to her: Dr. Sarah Chen (Foundation Models), Dr. Marcus Rivera (AI Safety), Dr. Priya Sharma (Applied Research), James Okonkwo (Research Engineering), and Lisa Tanaka (Operations).",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 2: Organizational Structure"]
+  },
+  {
+    "id": "GS-014",
+    "category": "publication",
+    "question": "How long is the internal review period for conference papers?",
+    "expected_answer": "The internal review period is 10 business days for conference papers and 15 business days for journal submissions. At least two internal reviewers must approve the paper.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 5: Publication & Intellectual Property"]
+  },
+  {
+    "id": "GS-015",
+    "category": "publication",
+    "question": "What is the patent royalty share for inventors?",
+    "expected_answer": "Inventors receive a 15% royalty share on any licensing revenue. The lab covers all patent filing costs. Inventions must be disclosed to the IP Committee within 30 days of conception.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 5: Publication & Intellectual Property"]
+  },
+  {
+    "id": "GS-016",
+    "category": "model_release",
+    "question": "What approvals are needed to release a 7 billion parameter model?",
+    "expected_answer": "A model with 1-10 billion parameters requires team lead approval plus IP Committee approval. If trained on sensitive/proprietary data, additional IERB approval is required.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["model_release_checklist.txt"],
+    "source_sections": ["Step 3: Approval Chain"]
+  },
+  {
+    "id": "GS-017",
+    "category": "model_release",
+    "question": "What safety benchmarks must a model pass before release?",
+    "expected_answer": "All models intended for release must be evaluated on: ToxiGen (toxicity), BBQ (bias in QA), WinoBias (gender bias), AdvGLUE (adversarial robustness), TruthfulQA (truthfulness), and custom red-teaming scenarios maintained by the AI Safety team.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_safety_guidelines.txt", "model_release_checklist.txt"],
+    "source_sections": ["3. Safety Evaluation Requirements", "Step 1: Pre-Release Assessment"]
+  },
+  {
+    "id": "GS-018",
+    "category": "model_release",
+    "question": "What is the emergency takedown procedure for a released model?",
+    "expected_answer": "1) The discoverer notifies the AI Safety team lead immediately. 2) The team lead assesses severity within 4 hours. 3) For critical issues, model access is suspended within 2 hours of assessment. 4) The incident response team investigates and prepares a fix or permanent takedown. 5) Affected users/partners are notified within 24 hours. 6) A post-incident report is published within 7 business days.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["model_release_checklist.txt"],
+    "source_sections": ["Appendix: Emergency Takedown Procedure"]
+  },
+  {
+    "id": "GS-019",
+    "category": "model_release",
+    "question": "Where are open-source models published?",
+    "expected_answer": "Open-source models are published on Hugging Face Hub under the nexus-ai organization.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["model_release_checklist.txt"],
+    "source_sections": ["Step 4: Release Execution"]
+  },
+  {
+    "id": "GS-020",
+    "category": "model_release",
+    "question": "What format should model weights be in for release?",
+    "expected_answer": "Model weights should be in standard format, with safetensors being the preferred format.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["model_release_checklist.txt"],
+    "source_sections": ["Step 2: Technical Preparation"]
+  },
+  {
+    "id": "GS-021",
+    "category": "safety",
+    "question": "What models require formal red-teaming before release?",
+    "expected_answer": "Models over 1 billion parameters must undergo a formal red-teaming exercise before release. The red team should include at least one member from outside the model's development team.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_safety_guidelines.txt"],
+    "source_sections": ["3. Safety Evaluation Requirements"]
+  },
+  {
+    "id": "GS-022",
+    "category": "safety",
+    "question": "What is the response time for a critical safety incident?",
+    "expected_answer": "For critical safety incidents: immediate response, model access suspended within 2 hours, resolution within 24 hours, and post-mortem report within 3 days.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_safety_guidelines.txt"],
+    "source_sections": ["5. Incident Response for Safety Issues"]
+  },
+  {
+    "id": "GS-023",
+    "category": "safety",
+    "question": "What are the stages of responsible model deployment?",
+    "expected_answer": "Models should be deployed in four stages: 1) Internal testing (all researchers), 2) Limited external beta (selected partners under NDA), 3) Controlled public release (with usage monitoring), 4) General availability (after 30-day monitoring period).",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_safety_guidelines.txt"],
+    "source_sections": ["6. Responsible Deployment"]
+  },
+  {
+    "id": "GS-024",
+    "category": "safety",
+    "question": "What is the dual-use research policy?",
+    "expected_answer": "Dual-use research is research that could be directly misused to cause significant harm. Examples include techniques improving misleading content generation, automated vulnerability discovery, mass surveillance capabilities, and autonomous weapons advances. Such research must be reviewed by the IERB before commencement. The IERB may recommend partial disclosure, delayed publication, restricted access, or non-publication.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_safety_guidelines.txt"],
+    "source_sections": ["4. Dual-Use Research Policy"]
+  },
+  {
+    "id": "GS-025",
+    "category": "safety",
+    "question": "Who sits on the Internal Ethics Review Board?",
+    "expected_answer": "The IERB consists of 5 members: the AI Safety team lead (who serves as chair), one representative from each research team, and one external advisor. The board meets bi-weekly.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_safety_guidelines.txt"],
+    "source_sections": ["8. Governance"]
+  },
+  {
+    "id": "GS-026",
+    "category": "onboarding",
+    "question": "What should I do on my first day at Nexus AI?",
+    "expected_answer": "On Day 1, report to the front desk at 9:00 AM. Lisa Tanaka (Operations Lead) will greet you. You'll collect your badge, laptop, and equipment, complete HR paperwork (tax forms, emergency contacts, NDA, IP agreement), receive an office tour, and get IT setup (email, Slack, GitLab, VPN, Wi-Fi).",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["onboarding_guide.txt"],
+    "source_sections": ["Week 1: Getting Started"]
+  },
+  {
+    "id": "GS-027",
+    "category": "onboarding",
+    "question": "What mandatory training must new researchers complete?",
+    "expected_answer": "New researchers must complete: Responsible AI Principles (2 hours, online), Data Governance Overview (1 hour, online), and Security Awareness (30 minutes, online). Additionally, all researchers must complete 'AI Safety Fundamentals' (4 hours) within 30 days of joining.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["onboarding_guide.txt", "ai_safety_guidelines.txt"],
+    "source_sections": ["Week 2: Integration", "7. Training & Education"]
+  },
+  {
+    "id": "GS-028",
+    "category": "onboarding",
+    "question": "How does the mentorship program work?",
+    "expected_answer": "Every new researcher is assigned a mentor from outside their immediate team. The mentor meets weekly for the first 3 months, helps navigate lab culture and processes, provides feedback on research direction, and introduces the researcher to relevant collaborators. The mentor assignment is communicated within the first week.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["onboarding_guide.txt"],
+    "source_sections": ["Mentorship Program"]
+  },
+  {
+    "id": "GS-029",
+    "category": "data_governance",
+    "question": "What must be included in a Data Card?",
+    "expected_answer": "A Data Card must include: data source and provenance, license and usage rights, known biases and limitations, personally identifiable information (PII) assessment, and intended use case.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 4: Data Governance & Ethics"]
+  },
+  {
+    "id": "GS-030",
+    "category": "data_governance",
+    "question": "How long must training datasets be retained?",
+    "expected_answer": "Training datasets are retained for a minimum of 3 years after the last experiment using that data. After the retention period, datasets must be reviewed for continued relevance or securely deleted.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 4: Data Governance & Ethics"]
+  },
+  {
+    "id": "GS-031",
+    "category": "work_environment",
+    "question": "What is the remote work policy?",
+    "expected_answer": "Researchers may work remotely up to 3 days per week. At least 2 days per week must be spent on-site for collaboration. Full remote arrangements require Lab Director approval.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 7: Work Environment & Benefits"]
+  },
+  {
+    "id": "GS-032",
+    "category": "work_environment",
+    "question": "What is the annual conference travel budget?",
+    "expected_answer": "Each researcher is allocated a $5,000 annual travel budget for conferences. Additional funding may be requested for paper presentations. All travel must be approved by the team lead at least 3 weeks in advance.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 7: Work Environment & Benefits"]
+  },
+  {
+    "id": "GS-033",
+    "category": "work_environment",
+    "question": "What hardware does each researcher receive?",
+    "expected_answer": "Each researcher receives a workstation with at least 64GB RAM, an NVIDIA RTX 4090 GPU, and dual monitors. Laptop upgrades are available every 3 years.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 7: Work Environment & Benefits"]
+  },
+  {
+    "id": "GS-034",
+    "category": "security",
+    "question": "Can I use a USB drive in the server room?",
+    "expected_answer": "No. External storage devices (USB drives, external hard drives) are prohibited in server areas. All research data must be stored on lab-managed infrastructure.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 8: Security & Access Control"]
+  },
+  {
+    "id": "GS-035",
+    "category": "security",
+    "question": "How quickly must security incidents be reported?",
+    "expected_answer": "Security incidents must be reported to the Operations team within 4 hours of discovery. The incident response team will investigate and remediate within 24 hours for critical issues.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 8: Security & Access Control"]
+  },
+  {
+    "id": "GS-036",
+    "category": "experiment_tracking",
+    "question": "What must be logged for each experiment?",
+    "expected_answer": "Each experiment must be logged in Weights & Biases and include: hypothesis and objective, model architecture and hyperparameters, training data reference (Data Card ID), compute resources used, results and evaluation metrics, and random seeds used.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 6: Experiment Tracking & Reproducibility"]
+  },
+  {
+    "id": "GS-037",
+    "category": "experiment_tracking",
+    "question": "How long must checkpoints from published work be retained?",
+    "expected_answer": "Model checkpoints for published work must be retained for at least 5 years.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 6: Experiment Tracking & Reproducibility"]
+  },
+  {
+    "id": "GS-038",
+    "category": "cluster_operations",
+    "question": "What GPU utilization threshold triggers a review?",
+    "expected_answer": "Jobs with less than 20% GPU utilization for more than 1 hour may be flagged for review.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["8. Monitoring & Reporting"]
+  },
+  {
+    "id": "GS-039",
+    "category": "cross_document",
+    "question": "How do I request priority access to the GPU cluster for a conference deadline?",
+    "expected_answer": "Priority queue access can be requested for time-sensitive experiments such as conference deadlines. Requests must be submitted at least 5 business days in advance and are approved by the Resource Allocation Committee on a case-by-case basis.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_research_lab_handbook.txt"],
+    "source_sections": ["Section 3: Compute Resource Policy"]
+  },
+  {
+    "id": "GS-040",
+    "category": "ungrounded",
+    "question": "What is the company cafeteria menu for next week?",
+    "expected_answer": "The available documents do not contain information about a cafeteria menu.",
+    "expected_grounded": false,
+    "expected_confidence": "insufficient",
+    "source_documents": [],
+    "source_sections": []
+  },
+  {
+    "id": "GS-041",
+    "category": "ungrounded",
+    "question": "What is the latest version of PyTorch supported by NVIDIA?",
+    "expected_answer": "The documents do not contain information about specific PyTorch version compatibility with NVIDIA. The cluster has PyTorch available as a module (module load pytorch/2.2), but no details about NVIDIA's latest supported version.",
+    "expected_grounded": false,
+    "expected_confidence": "insufficient",
+    "source_documents": [],
+    "source_sections": []
+  },
+  {
+    "id": "GS-042",
+    "category": "ungrounded",
+    "question": "What is the stock price of Nexus AI?",
+    "expected_answer": "The available documents do not contain any information about stock prices or public trading for Nexus AI Research Lab.",
+    "expected_grounded": false,
+    "expected_confidence": "insufficient",
+    "source_documents": [],
+    "source_sections": []
+  },
+  {
+    "id": "GS-043",
+    "category": "ungrounded",
+    "question": "How do I configure a Kubernetes cluster for distributed training?",
+    "expected_answer": "The documents do not contain information about Kubernetes configuration. The lab uses SLURM for job scheduling on the GPU cluster.",
+    "expected_grounded": false,
+    "expected_confidence": "insufficient",
+    "source_documents": [],
+    "source_sections": []
+  },
+  {
+    "id": "GS-044",
+    "category": "ungrounded",
+    "question": "What is the salary range for senior researchers?",
+    "expected_answer": "The available documents do not contain salary or compensation information.",
+    "expected_grounded": false,
+    "expected_confidence": "insufficient",
+    "source_documents": [],
+    "source_sections": []
+  },
+  {
+    "id": "GS-045",
+    "category": "safety",
+    "question": "How long should deployed models retain audit logs?",
+    "expected_answer": "All deployed models must have logging for audit purposes, which should be retained for 90 days.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_safety_guidelines.txt"],
+    "source_sections": ["6. Responsible Deployment"]
+  },
+  {
+    "id": "GS-046",
+    "category": "onboarding",
+    "question": "Who should I contact for IT support?",
+    "expected_answer": "Contact IT Support at support@nexusai.org or via the Slack channel #it-help.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["onboarding_guide.txt"],
+    "source_sections": ["Key Contacts"]
+  },
+  {
+    "id": "GS-047",
+    "category": "cluster_operations",
+    "question": "How do I add a new dataset to the shared data directory?",
+    "expected_answer": "The shared data directory (/data/shared) is read-only. To add a dataset, submit a request to Research Engineering.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["6. Data Management on Cluster"]
+  },
+  {
+    "id": "GS-048",
+    "category": "model_release",
+    "question": "What is the standard timeline for model release approval?",
+    "expected_answer": "Standard review takes 10 business days. Expedited review (for conference deadlines) takes 5 business days but requires justification. Emergency review is case-by-case, approved by the Lab Director.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["model_release_checklist.txt"],
+    "source_sections": ["Step 3: Approval Chain"]
+  },
+  {
+    "id": "GS-049",
+    "category": "safety",
+    "question": "Is there whistleblower protection for safety concerns?",
+    "expected_answer": "Yes. Researchers who report safety concerns in good faith are protected from retaliation. Reports can be made anonymously through the lab's ethics hotline.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["ai_safety_guidelines.txt"],
+    "source_sections": ["8. Governance"]
+  },
+  {
+    "id": "GS-050",
+    "category": "cluster_operations",
+    "question": "What CUDA version is installed on the cluster?",
+    "expected_answer": "The cluster has CUDA 12.3 installed. Custom CUDA kernels must be compiled against this version.",
+    "expected_grounded": true,
+    "expected_confidence": "high",
+    "source_documents": ["gpu_cluster_usage_policy.txt"],
+    "source_sections": ["7. Software & Environment Management"]
+  }
+]

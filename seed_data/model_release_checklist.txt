@@ -1,0 +1,110 @@
+NEXUS AI RESEARCH LAB — MODEL RELEASE CHECKLIST
+Document ID: IP-PROC-007 | Version 1.4 | Last Updated: February 2026
+
+==========================================================
+PURPOSE
+==========================================================
+
+This checklist must be completed before any model trained at Nexus AI Research Lab is released externally, whether as open-source, through an API, or via partnership agreements.
+
+==========================================================
+STEP 1: PRE-RELEASE ASSESSMENT
+==========================================================
+
+1.1 Model Documentation
+- [ ] Model card is complete (architecture, training data, intended use, limitations)
+- [ ] Training data card(s) are linked and up to date
+- [ ] Evaluation results are documented with standard benchmarks
+- [ ] Known failure modes are documented
+- [ ] Compute resources used during training are recorded
+
+1.2 Safety Evaluation
+- [ ] Model has been evaluated on the lab's standard safety benchmark suite
+- [ ] Toxicity and bias assessments are complete (using ToxiGen, BBQ, and WinoBias)
+- [ ] Adversarial robustness testing is complete
+- [ ] The AI Safety team has reviewed the evaluation results
+- [ ] A "Broader Impact" section has been drafted
+
+1.3 Legal & IP Review
+- [ ] Training data licenses have been verified for release compatibility
+- [ ] No proprietary third-party data was used without license
+- [ ] Patent review is complete (no pending IP conflicts)
+- [ ] Release license has been selected (Apache 2.0, MIT, or custom)
+- [ ] The IP Committee has signed off
+
+==========================================================
+STEP 2: TECHNICAL PREPARATION
+==========================================================
+
+2.1 Model Artifacts
+- [ ] Model weights are in standard format (safetensors preferred)
+- [ ] Tokenizer files are included
+- [ ] Configuration files are complete and accurate
+- [ ] Example inference code is provided and tested
+- [ ] Requirements/dependencies are specified
+
+2.2 Reproducibility
+- [ ] Training code is available or will be released
+- [ ] Random seeds are documented
+- [ ] Hardware requirements for inference are documented
+- [ ] At least one team member (not the primary author) has reproduced key results
+
+2.3 Security
+- [ ] Model does not contain embedded credentials or PII
+- [ ] Model has been scanned for potential data memorization issues
+- [ ] API endpoints (if applicable) have authentication and rate limiting
+- [ ] Monitoring and logging are in place for API-served models
+
+==========================================================
+STEP 3: APPROVAL CHAIN
+==========================================================
+
+3.1 Approval Requirements by Model Size:
+- Models under 1 billion parameters: Team lead approval
+- Models 1-10 billion parameters: Team lead + IP Committee approval
+- Models over 10 billion parameters: Team lead + IP Committee + Lab Director approval
+- Models trained on sensitive/proprietary data: Additional IERB approval required
+
+3.2 Approval Timeline
+- Standard review: 10 business days
+- Expedited review (conference deadline): 5 business days (requires justification)
+- Emergency review: Case-by-case basis, approved by Lab Director
+
+3.3 Required Sign-offs
+- [ ] Team lead: _____________________ Date: _______
+- [ ] IP Committee chair: _____________ Date: _______
+- [ ] Lab Director (if required): _______ Date: _______
+- [ ] IERB chair (if required): _________ Date: _______
+
+==========================================================
+STEP 4: RELEASE EXECUTION
+==========================================================
+
+4.1 Release Channels
+- Open-source: Publish on Hugging Face Hub under the nexus-ai organization
+- API: Deploy through the lab's inference infrastructure
+- Partnership: Coordinate with the business development team
+
+4.2 Communication
+- [ ] Blog post or technical report is prepared
+- [ ] Social media announcements are drafted
+- [ ] Internal announcement on Slack (#releases channel)
+- [ ] Partner organizations have been notified (if applicable)
+
+4.3 Post-Release
+- [ ] Monitor community feedback for the first 2 weeks
+- [ ] Track downloads/usage metrics
+- [ ] Respond to reported issues within 3 business days
+- [ ] Schedule 30-day post-release review
+
+==========================================================
+APPENDIX: EMERGENCY TAKEDOWN PROCEDURE
+==========================================================
+
+If a released model is found to have critical safety issues:
+1. The discoverer notifies the AI Safety team lead immediately.
+2. The AI Safety team lead assesses severity within 4 hours.
+3. For critical issues: Model access is suspended within 2 hours of assessment.
+4. The incident response team investigates and prepares a fix or permanent takedown.
+5. Affected users/partners are notified within 24 hours.
+6. A post-incident report is published within 7 business days.

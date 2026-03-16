@@ -1,0 +1,124 @@
+NEXUS AI RESEARCH LAB — GPU CLUSTER USAGE POLICY
+Document ID: INFRA-POL-003 | Version 2.0 | Last Updated: December 2025
+
+==========================================================
+1. PURPOSE
+==========================================================
+
+This document defines the policies and procedures for using the Nexus AI Research Lab GPU compute cluster. It supplements Section 3 of the Employee Handbook and provides detailed operational guidelines.
+
+==========================================================
+2. CLUSTER SPECIFICATIONS
+==========================================================
+
+The Nexus compute cluster consists of:
+- 64 compute nodes, each with 8x NVIDIA H100 80GB GPUs (512 GPUs total)
+- 128 TB aggregate GPU memory
+- 100 Gbps InfiniBand interconnect between nodes
+- 2 PB high-performance NVMe storage (Lustre filesystem)
+- 500 TB archival storage (Ceph)
+
+The cluster runs Ubuntu 22.04 LTS with SLURM 23.02 as the job scheduler.
+
+==========================================================
+3. ACCOUNT SETUP
+==========================================================
+
+3.1 New accounts are provisioned by the Research Engineering team within 2 business days of a researcher's start date.
+3.2 Each user receives a home directory with a 100 GB quota and a scratch directory with a 5 TB quota.
+3.3 Team-level shared directories have a 50 TB quota and are managed by team leads.
+3.4 SSH access requires key-based authentication. Password authentication is disabled.
+
+==========================================================
+4. JOB SUBMISSION GUIDELINES
+==========================================================
+
+4.1 Interactive Jobs
+- Interactive GPU sessions are limited to 4 hours on a single GPU.
+- Use `srun --pty --gres=gpu:1 --time=04:00:00 bash` for interactive sessions.
+- Do not run long experiments in interactive sessions.
+
+4.2 Batch Jobs
+- All training runs must be submitted as batch jobs using `sbatch`.
+- Job scripts must include: job name, partition, GPU count, time limit, and output file.
+- Maximum wall time per job: 168 hours (7 days). Longer runs must use checkpointing.
+
+4.3 Job Naming Convention
+Jobs must follow the naming convention: `{team}_{project}_{experiment_id}`
+Example: `safety_alignment_exp042`
+
+4.4 Resource Requests
+- Do not request more GPUs than your experiment requires.
+- Use `--gres=gpu:N` where N is the exact number needed.
+- Memory requests should match actual usage. Default: 32GB per GPU.
+
+==========================================================
+5. FAIR-SHARE SCHEDULING
+==========================================================
+
+5.1 The cluster uses SLURM's fair-share scheduling algorithm.
+5.2 Each team has a base allocation proportional to team size:
+    - Foundation Models: 35%
+    - AI Safety & Alignment: 25%
+    - Applied Research: 20%
+    - Research Engineering: 15%
+    - Operations/Admin: 5%
+
+5.3 Unused allocation is redistributed automatically to teams with pending jobs.
+5.4 Individual priority within a team is based on recent usage (lower usage = higher priority).
+
+==========================================================
+6. DATA MANAGEMENT ON CLUSTER
+==========================================================
+
+6.1 Home Directory (/home/{username})
+- 100 GB quota, backed up nightly.
+- Store code, configs, and small files here.
+
+6.2 Scratch Directory (/scratch/{username})
+- 5 TB quota, NOT backed up.
+- Store intermediate results, checkpoints, and temporary data.
+- Files older than 30 days are automatically purged.
+
+6.3 Shared Data (/data/shared)
+- Common datasets available to all researchers.
+- Read-only. To add a dataset, submit a request to Research Engineering.
+
+6.4 Project Storage (/projects/{team}/{project})
+- Persistent storage for ongoing projects.
+- Backed up weekly. 50 TB per team.
+
+==========================================================
+7. SOFTWARE & ENVIRONMENT MANAGEMENT
+==========================================================
+
+7.1 Use conda or virtualenv for Python environments. Do not install packages globally.
+7.2 Common ML frameworks (PyTorch, JAX, TensorFlow) are available as modules: `module load pytorch/2.2`
+7.3 Custom CUDA kernels must be compiled against the cluster's CUDA 12.3 installation.
+7.4 Docker/Singularity containers are available for complex environments. Container images must be stored in the lab's container registry.
+
+==========================================================
+8. MONITORING & REPORTING
+==========================================================
+
+8.1 GPU utilization is monitored continuously. Jobs with less than 20% GPU utilization for more than 1 hour may be flagged for review.
+8.2 Monthly utilization reports are sent to team leads.
+8.3 Researchers can check their usage with: `sacct -u $USER --starttime=$(date -d '30 days ago' +%Y-%m-%d) --format=JobID,JobName,AllocGRES,Elapsed,State`
+8.4 The cluster dashboard is available at https://cluster.nexusai.internal (internal network only).
+
+==========================================================
+9. MAINTENANCE & DOWNTIME
+==========================================================
+
+9.1 Scheduled maintenance occurs on the first Sunday of each month from 6:00 AM to 12:00 PM Pacific.
+9.2 Emergency maintenance is announced via Slack (#cluster-announcements) with as much lead time as possible.
+9.3 Running jobs are checkpointed and requeued when possible during maintenance.
+
+==========================================================
+10. VIOLATIONS & CONSEQUENCES
+==========================================================
+
+10.1 First offense: Warning email from Research Engineering.
+10.2 Second offense: 1-week reduction in fair-share priority.
+10.3 Third offense: Temporary suspension of cluster access (up to 30 days) pending review.
+10.4 Cryptocurrency mining, unauthorized external access sharing, and intentional resource waste are grounds for immediate termination.

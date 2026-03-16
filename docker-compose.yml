@@ -1,0 +1,39 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: evivault
+      POSTGRES_PASSWORD: evivault_secret
+      POSTGRES_DB: evivault
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://evivault:evivault_secret@db:5432/evivault
+      SECRET_KEY: change-me-in-production
+      CHROMA_PERSIST_DIR: /app/chroma_data
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      - db
+    volumes:
+      - chroma_data:/app/chroma_data
+      - uploads:/app/uploads
+
+  web:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  chroma_data:
+  uploads:
